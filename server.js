@@ -47,7 +47,8 @@ wss.on('connection',ws=>{
       send(ws,{type:'joined',room:publicRoom(room),username});state(room);return;
     }
     const room=ws.room;if(!room)return;
-    if(m.type==='chord'&&ws.username===room.md){const name=String(m.name||'').slice(0,24),notes=Array.isArray(m.notes)?m.notes.slice(0,12).map(String):[],confidence=Math.max(0,Math.min(100,Number(m.confidence)||0));if(!name)return;room.chord={name,notes,confidence,at:Date.now()};room.history.push(room.chord);room.history=room.history.slice(-12);broadcast(room,{type:'chord',chord:room.chord});}
+    if(m.type==='terminate'&&ws.username===room.md){broadcast(room,{type:'terminated',roomName:room.name});rooms.delete(room.key);persist();for(const client of room.clients)if(client.readyState===1)client.close(1000,'Room terminated');room.clients.clear();room.members.clear();room.requests=[];}
+    else if(m.type==='chord'&&ws.username===room.md){const name=String(m.name||'').slice(0,24),notes=Array.isArray(m.notes)?m.notes.slice(0,12).map(String):[],confidence=Math.max(0,Math.min(100,Number(m.confidence)||0));if(!name)return;room.chord={name,notes,confidence,at:Date.now()};room.history.push(room.chord);room.history=room.history.slice(-12);broadcast(room,{type:'chord',chord:room.chord});}
     else if(m.type==='level'&&ws.username===room.md&&['low','medium','high'].includes(m.level)){room.level=m.level;state(room);}
     else if(m.type==='request'&&ws.username!==room.md&&!room.requests.includes(ws.username)){room.requests.push(ws.username);state(room);}
     else if(m.type==='transfer'&&ws.username===room.md&&room.requests.includes(m.username)&&room.members.has(m.username)){room.md=m.username;room.requests=room.requests.filter(n=>n!==m.username);state(room);}

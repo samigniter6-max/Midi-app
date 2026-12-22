@@ -27,10 +27,12 @@ The server listens on port 3000 by default. Set the `PORT` environment variable 
 ## How to use it
 
 - Create a room with a name, your name, and a password. The creator is the first musical director (MD).
+- The creator sees the room name and password in the session and can copy either value. The password is shown only in that creator's active browser session; it is not recoverable after reload or reconnect because the server stores only a password hash.
 - Share the room name and password with the band. Each person joins with a unique name.
 - The MD selects a MIDI input. Play chord tones together; the app groups held/recent notes, estimates a chord, and publishes the result to the room.
 - Other members can request MD. The current MD accepts a request to hand over control.
 - Only the MD can publish MIDI chord results or change the room readability setting.
+- The current MD can terminate the room for everyone; the app asks for confirmation first.
 - Readability spaces accepted chord updates by 220 ms (Low), 750 ms (Medium), or 1600 ms (High).
 
 ## Data and limits
