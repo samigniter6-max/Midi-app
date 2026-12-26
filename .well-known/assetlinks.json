@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.samigniter6.bandchord",
+      "sha256_cert_fingerprints": [
+        "D4:F7:3E:82:9D:5F:50:4A:93:0D:20:8C:BF:1F:10:14:18:A8:77:A0:21:98:7E:6C:8A:E7:76:8F:2C:F3:EA:72"
+      ]
+    }
+  }
+]

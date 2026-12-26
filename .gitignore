@@ -6,3 +6,14 @@ data/rooms.json
 data/rooms.json.tmp
 npm-debug.log*
 Thumbs.db
+
+# Android app signing material and local build outputs
+/android-app/android-keystore.p12
+/android-app/local.properties
+/android-app/.gradle/
+/android-app/build/
+/android-app/app/build/
+/android-app/app-release*.apk
+/android-app/app-release*.aab
+/Band-Chord.apk
+/Band-Chord.apk.idsig

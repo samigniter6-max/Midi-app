@@ -31,9 +31,9 @@ The server listens on port 3000 by default. Set the `PORT` environment variable 
 - Share the room name and password with the band. Each person joins with a unique name.
 - The MD selects a MIDI input. Play chord tones together; the app groups held/recent notes, estimates a chord, and publishes the result to the room.
 - Other members can request MD. The current MD accepts a request to hand over control.
-- Only the MD can publish MIDI chord results or change the room readability setting.
+- Only the MD can publish MIDI chord results or change the chord accuracy setting.
 - The current MD can terminate the room for everyone; the app asks for confirmation first.
-- Readability spaces accepted chord updates by 220 ms (Low), 750 ms (Medium), or 1600 ms (High).
+- Chord detection accuracy sets both the MIDI note grouping window and how strong a note match must be: Low is 20 ms with the most permissive match, Medium is 30 ms, and High is 40 ms with the strictest match. A chord is broadcast immediately after its capture window closes; there is no extra display throttle. The 20–40 ms is local detection time, while each remote member also has normal network and server latency.
 
 ## Data and limits
 
